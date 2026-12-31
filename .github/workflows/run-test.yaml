@@ -20,7 +20,9 @@ jobs:
         sudo apt-get update
         sudo apt-get install -y --no-install-recommends lcov libgtest-dev
     - name: run test
-      run: make cov
+      # SOCK_RAW を使うテストを実行するために root で動かす
+      # lcov 2 系は、GTest のマクロの行番号の食い違い (inconsistent) をエラーにする
+      run: sudo make cov LCOV_FLAGS="--ignore-errors inconsistent"
     - name: upload test logs
       if: failure()
       uses: actions/upload-artifact@v4
