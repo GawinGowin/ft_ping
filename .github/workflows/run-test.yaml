@@ -13,14 +13,12 @@ jobs:
       contents: read
       pull-requests: write  
     runs-on: ubuntu-latest
-    container:
-      image: ghcr.io/gawingowin/ft_ping_ci:4d1e95a
-      credentials:
-        username: ${{ github.actor }}
-        password: ${{ secrets.PULL_KEY }}
-
     steps:
     - uses: actions/checkout@v4
+    - name: install dependencies
+      run: |
+        sudo apt-get update
+        sudo apt-get install -y --no-install-recommends lcov libgtest-dev
     - name: run test
       run: make cov
     - name: upload test logs
