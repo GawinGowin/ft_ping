@@ -42,6 +42,7 @@ DEP := $(OBJS:.o=.d)
 DDEP := $(DOBJS:.o=.d)
 
 COV_INFO := coverage.info
+LCOV_FLAGS :=
 TEST_LOG := build/tests/Testing/Temporary/LastTest.log
 
 # ── 直接コンパイル経路（CMake 不使用） ──
@@ -94,9 +95,9 @@ test: build
 $(TEST_LOG): test
 
 $(COV_INFO): $(TEST_LOG)
-	lcov --capture --directory . --output-file $(COV_INFO)
-	lcov --remove $(COV_INFO) '/usr/*' --output-file $(COV_INFO)
+	lcov $(LCOV_FLAGS) --capture --directory . --output-file $(COV_INFO)
+	lcov $(LCOV_FLAGS) --remove $(COV_INFO) '/usr/*' --output-file $(COV_INFO)
 
 .PHONY: cov
 cov: $(COV_INFO)
-	lcov --list $(COV_INFO)
+	lcov $(LCOV_FLAGS) --list $(COV_INFO)
